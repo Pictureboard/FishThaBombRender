@@ -1,0 +1,1133 @@
+/* ========================================
+   🌊 FISH THA BOMB - Liquid Glass Theme
+   ======================================== */
+
+/* Importazione del font Days One da Google Fonts - DEVE essere in cima */
+@import url('https://fonts.googleapis.com/css2?family=Days+One&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Days One', sans-serif;
+}
+
+/* 🌊 ANIMATED LAKE BACKGROUND */
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+    color: #ffffff;
+    
+    /* Animated gradient background */
+    background: linear-gradient(
+        45deg,
+        #0a1628,
+        #1a3a5c,
+        #0d4f6e,
+        #0a3d5c,
+        #1a5276,
+        #0e4d6b,
+        #0a1628
+    );
+    background-size: 400% 400%;
+    animation: lakeWaves 15s ease-in-out infinite;
+}
+
+/* Lake wave animation */
+@keyframes lakeWaves {
+    0% {
+        background-position: 0% 50%;
+    }
+    25% {
+        background-position: 50% 100%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    75% {
+        background-position: 50% 0%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Underwater light rays overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(ellipse at 20% 20%, rgba(100, 200, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(50, 150, 200, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(0, 100, 150, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: lightRays 8s ease-in-out infinite alternate;
+}
+
+@keyframes lightRays {
+    0% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* Floating bubbles animation */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 10% 90%, rgba(255,255,255,0.03) 2px, transparent 2px),
+        radial-gradient(circle at 90% 10%, rgba(255,255,255,0.04) 3px, transparent 3px),
+        radial-gradient(circle at 30% 70%, rgba(255,255,255,0.02) 2px, transparent 2px),
+        radial-gradient(circle at 70% 30%, rgba(255,255,255,0.03) 4px, transparent 4px),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.02) 2px, transparent 2px);
+    background-size: 100% 100%;
+    pointer-events: none;
+    z-index: 0;
+    animation: bubbleFloat 20s linear infinite;
+}
+
+@keyframes bubbleFloat {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-20px) scale(1.05);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 💧 RIPPLE EFFECT CONTAINER */
+.ripple-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.ripple {
+    position: absolute;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    animation: rippleEffect 1s ease-out forwards;
+    pointer-events: none;
+    box-shadow: 
+        0 0 10px rgba(100, 200, 255, 0.4),
+        inset 0 0 10px rgba(100, 200, 255, 0.2);
+}
+
+.ripple::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 50%;
+    height: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: rippleInner 1s ease-out forwards;
+}
+
+@keyframes rippleEffect {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(4);
+        opacity: 0;
+    }
+}
+
+@keyframes rippleInner {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(3);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   🔮 GLASSMORPHISM BASE STYLES
+   ======================================== */
+
+.screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Main title */
+h1 {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 
+        0 0 20px rgba(100, 200, 255, 0.5),
+        0 0 40px rgba(100, 200, 255, 0.3),
+        0 4px 8px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, #ffffff 0%, #a8d8ff 50%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.2);
+    }
+}
+
+h2 {
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+h3 {
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+/* 🪟 GLASS CARD - Stile base per tutti i contenitori */
+.card,
+.glass-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.05) 100%
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    padding: 25px 30px;
+    margin: 15px 0;
+    width: calc(100% - 40px);
+    max-width: 400px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    overflow: visible;
+}
+
+.card:hover,
+.glass-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 0 30px rgba(100, 200, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 📝 INPUT FIELDS */
+input[type="text"] {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+input[type="text"]:focus {
+    border-color: rgba(100, 200, 255, 0.6);
+    box-shadow: 
+        0 0 20px rgba(100, 200, 255, 0.3),
+        inset 0 0 10px rgba(100, 200, 255, 0.1);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* 🔘 BUTTONS */
+button {
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 8px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        rgba(100, 200, 255, 0.3) 0%,
+        rgba(50, 150, 200, 0.2) 100%
+    );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 10px 30px rgba(100, 200, 255, 0.3),
+        0 0 20px rgba(100, 200, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    background: linear-gradient(
+        135deg,
+        rgba(100, 200, 255, 0.5) 0%,
+        rgba(50, 150, 200, 0.3) 100%
+    );
+}
+
+button:active {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(100, 200, 255, 0.2);
+}
+
+/* Ready button special style */
+#readyBtn {
+    background: linear-gradient(
+        135deg,
+        rgba(50, 205, 50, 0.4) 0%,
+        rgba(34, 139, 34, 0.3) 100%
+    );
+    border-color: rgba(100, 255, 100, 0.3);
+}
+
+#readyBtn:hover {
+    background: linear-gradient(
+        135deg,
+        rgba(50, 205, 50, 0.6) 0%,
+        rgba(34, 139, 34, 0.4) 100%
+    );
+    box-shadow: 0 10px 30px rgba(50, 205, 50, 0.3);
+}
+
+/* Leave/Danger buttons */
+#leaveRoomBtn,
+#leaveGameBtn {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 100, 100, 0.3) 0%,
+        rgba(200, 50, 50, 0.2) 100%
+    );
+    border-color: rgba(255, 150, 150, 0.3);
+}
+
+#leaveRoomBtn:hover,
+#leaveGameBtn:hover {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 100, 100, 0.5) 0%,
+        rgba(200, 50, 50, 0.3) 100%
+    );
+    box-shadow: 0 10px 30px rgba(255, 100, 100, 0.3);
+}
+
+/* 📋 ROOM LIST */
+#roomList {
+    list-style: none;
+    padding: 10px;
+    margin: 10px 0;
+    max-height: 150px;
+    overflow-y: auto;
+    overflow-x: visible;
+    width: 100%;
+}
+
+#roomList::-webkit-scrollbar {
+    width: 6px;
+}
+
+#roomList::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+#roomList::-webkit-scrollbar-thumb {
+    background: rgba(100, 200, 255, 0.4);
+    border-radius: 3px;
+}
+
+#roomList li {
+    margin: 8px 0;
+    display: flex;
+    justify-content: center;
+}
+
+#roomList button {
+    width: calc(100% - 20px);
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#roomList button:hover {
+    background: rgba(100, 200, 255, 0.2);
+}
+
+/* 📊 STATUS TEXTS - Stesso stile glass dei card */
+#status,
+#messages,
+#roomStatus,
+#gameStatus {
+    padding: 18px 25px;
+    border-radius: 20px;
+    margin: 10px 0;
+    font-size: 14px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.05) 100%
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    width: calc(100% - 40px);
+    max-width: 400px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+#messages {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* ========================================
+   🎮 GAME SCREEN STYLES
+   ======================================== */
+
+#gameScreen {
+    padding: 20px 15px;
+}
+
+#currentTurn {
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+    padding: 15px 30px;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.15) 0%,
+        rgba(255, 255, 255, 0.05) 100%
+    );
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px rgba(100, 200, 255, 0.5);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(100, 200, 255, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(100, 200, 255, 0.4);
+    }
+}
+
+/* Player stats */
+#opponentLives,
+#opponentScore,
+#yourLives,
+#yourScore {
+    font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+    padding: 10px 20px;
+    margin: 5px 0;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#yourLives,
+#yourScore {
+    background: rgba(100, 200, 255, 0.15);
+    border-color: rgba(100, 200, 255, 0.3);
+}
+
+/* 🎲 GAME GRID */
+.grid-6x6 {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: clamp(4px, 1.5vw, 10px);
+    margin: 20px auto;
+    padding: 20px;
+    max-width: 100%;
+    width: fit-content;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.03) 100%
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* 🔲 GRID CELLS */
+.cell {
+    width: clamp(40px, 12vw, 70px);
+    height: clamp(40px, 12vw, 70px);
+    background: linear-gradient(
+        145deg,
+        rgba(100, 180, 255, 0.4) 0%,
+        rgba(50, 130, 200, 0.3) 50%,
+        rgba(30, 100, 170, 0.4) 100%
+    );
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: clamp(8px, 2vw, 14px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(20px, 6vw, 32px);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.2),
+        inset 0 2px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Glass reflection effect */
+.cell::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.3) 0%,
+        rgba(255, 255, 255, 0.05) 100%
+    );
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+/* Shimmer effect */
+.cell::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 40%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 60%
+    );
+    animation: cellShimmer 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes cellShimmer {
+    0%, 100% {
+        transform: translateX(-100%) rotate(45deg);
+    }
+    50% {
+        transform: translateX(100%) rotate(45deg);
+    }
+}
+
+.cell:hover {
+    transform: translateY(-5px) scale(1.08);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 
+        0 12px 30px rgba(100, 200, 255, 0.4),
+        0 0 20px rgba(100, 200, 255, 0.3),
+        inset 0 2px 0 rgba(255, 255, 255, 0.3);
+    background: linear-gradient(
+        145deg,
+        rgba(120, 200, 255, 0.5) 0%,
+        rgba(70, 150, 220, 0.4) 50%,
+        rgba(50, 120, 190, 0.5) 100%
+    );
+}
+
+.cell:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* Revealed cells */
+.cell.revealed {
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.15) 0%,
+        rgba(200, 220, 240, 0.1) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.2);
+    cursor: default;
+    box-shadow: 
+        inset 0 4px 10px rgba(0, 0, 0, 0.2),
+        0 2px 5px rgba(0, 0, 0, 0.1);
+    animation: revealPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.cell.revealed::after {
+    animation: none;
+}
+
+.cell.revealed:hover {
+    transform: none;
+    box-shadow: 
+        inset 0 4px 10px rgba(0, 0, 0, 0.2),
+        0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes revealPop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ========================================
+   ⚠️ WARNING SCREEN
+   ======================================== */
+
+#userIdWarning {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+#userIdWarning p {
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    max-width: 500px;
+    padding: 25px 35px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 100, 100, 0.2) 0%,
+        rgba(200, 50, 50, 0.1) 100%
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 150, 150, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(255, 100, 100, 0.2);
+}
+
+/* ========================================
+   📱 RESPONSIVE DESIGN
+   ======================================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+    .screen {
+        padding: 20px 15px;
+    }
+
+    .card {
+        padding: 20px;
+        margin: 10px 0;
+        border-radius: 20px;
+    }
+
+    button {
+        padding: 12px 24px;
+        font-size: 14px;
+        margin: 6px;
+        border-radius: 14px;
+    }
+
+    .grid-6x6 {
+        padding: 15px;
+        border-radius: 20px;
+        gap: clamp(4px, 2vw, 8px);
+    }
+
+    #currentTurn {
+        padding: 12px 25px;
+        font-size: 1.2rem;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+    }
+
+    .screen {
+        padding: 15px 10px;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    .card {
+        padding: 18px 15px;
+        border-radius: 18px;
+        max-width: 100%;
+    }
+
+    input[type="text"] {
+        padding: 12px 16px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    button {
+        padding: 12px 20px;
+        font-size: 13px;
+        margin: 5px;
+        border-radius: 12px;
+        width: calc(50% - 12px);
+    }
+
+    #createBtn,
+    #joinBtn {
+        width: 100%;
+    }
+
+    #readyBtn,
+    #leaveRoomBtn,
+    #leaveGameBtn {
+        width: calc(50% - 12px);
+    }
+
+    .grid-6x6 {
+        padding: 10px;
+        border-radius: 16px;
+        gap: 4px;
+        margin: 15px auto;
+    }
+
+    .cell {
+        width: clamp(42px, 14vw, 55px);
+        height: clamp(42px, 14vw, 55px);
+        font-size: clamp(18px, 5vw, 26px);
+        border-radius: 10px;
+        border-width: 1.5px;
+    }
+
+    #currentTurn {
+        padding: 10px 20px;
+        font-size: 1.1rem;
+        border-radius: 16px;
+    }
+
+    #opponentLives,
+    #opponentScore,
+    #yourLives,
+    #yourScore {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+
+    #status,
+    #messages,
+    #roomStatus,
+    #gameStatus {
+        padding: 10px 15px;
+        font-size: 13px;
+        border-radius: 10px;
+    }
+
+    #roomList {
+        max-height: 150px;
+    }
+
+    #roomList button {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+    .cell {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+        border-radius: 8px;
+    }
+
+    .grid-6x6 {
+        padding: 8px;
+        gap: 3px;
+    }
+
+    button {
+        padding: 10px 16px;
+        font-size: 12px;
+    }
+}
+
+/* Landscape mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .screen {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+
+    .grid-6x6 {
+        margin: 10px auto;
+        padding: 10px;
+    }
+
+    .cell {
+        width: clamp(35px, 8vh, 50px);
+        height: clamp(35px, 8vh, 50px);
+        font-size: clamp(16px, 4vh, 24px);
+    }
+
+    #currentTurn {
+        padding: 8px 20px;
+        margin-bottom: 8px;
+    }
+
+    #opponentLives,
+    #opponentScore,
+    #yourLives,
+    #yourScore {
+        padding: 6px 12px;
+        margin: 3px 0;
+        display: inline-block;
+    }
+}
+
+/* High DPI / Retina displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .cell {
+        border-width: 1px;
+    }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Dark mode preference support (already dark, but ensure consistency) */
+@media (prefers-color-scheme: dark) {
+    body {
+        color-scheme: dark;
+    }
+}
+
+/* ========================================
+   💥 EXPLOSION EFFECTS
+   ======================================== */
+
+/* Container per le esplosioni */
+.explosion-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+    overflow: hidden;
+}
+
+/* 💣 BOMB EXPLOSION */
+.explosion-bomb {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.explosion-bomb .explosion-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    border-radius: 50%;
+    animation: bombRing 0.6s ease-out forwards;
+}
+
+.explosion-bomb .ring-1 {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(255, 150, 0, 0.9) 0%, rgba(255, 80, 0, 0.6) 50%, transparent 70%);
+    animation-delay: 0s;
+}
+
+.explosion-bomb .ring-2 {
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(255, 200, 50, 0.7) 0%, rgba(255, 100, 0, 0.4) 50%, transparent 70%);
+    animation-delay: 0.05s;
+}
+
+.explosion-bomb .ring-3 {
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(255, 100, 0, 0.5) 0%, rgba(200, 50, 0, 0.2) 50%, transparent 70%);
+    animation-delay: 0.1s;
+}
+
+/* Particelle esplosione bomb */
+.explosion-bomb .particle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(135deg, #ff6600, #ffaa00);
+    border-radius: 50%;
+    animation: bombParticle 0.8s ease-out forwards;
+    box-shadow: 0 0 10px rgba(255, 150, 0, 0.8);
+}
+
+@keyframes bombRing {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0;
+    }
+}
+
+@keyframes bombParticle {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ☢️ NUKE EXPLOSION - PIÙ POTENTE */
+.explosion-nuke {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* Flash iniziale nuke */
+.explosion-nuke .flash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 200, 0.9);
+    animation: nukeFlash 0.3s ease-out forwards;
+    transform: translate(50%, 50%);
+}
+
+@keyframes nukeFlash {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.explosion-nuke .nuke-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    border-radius: 50%;
+    animation: nukeRing 1s ease-out forwards;
+}
+
+.explosion-nuke .nuke-ring-1 {
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(0, 255, 100, 0.9) 0%, rgba(100, 255, 0, 0.6) 30%, transparent 70%);
+    animation-delay: 0s;
+}
+
+.explosion-nuke .nuke-ring-2 {
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(150, 255, 0, 0.8) 0%, rgba(200, 255, 50, 0.5) 40%, transparent 70%);
+    animation-delay: 0.1s;
+}
+
+.explosion-nuke .nuke-ring-3 {
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(255, 255, 100, 0.6) 0%, rgba(150, 200, 0, 0.3) 50%, transparent 70%);
+    animation-delay: 0.15s;
+}
+
+.explosion-nuke .nuke-ring-4 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(100, 255, 100, 0.4) 0%, rgba(50, 150, 50, 0.1) 50%, transparent 70%);
+    animation-delay: 0.2s;
+}
+
+/* Particelle radioattive nuke */
+.explosion-nuke .nuke-particle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background: linear-gradient(135deg, #aaff00, #00ff88);
+    border-radius: 50%;
+    animation: nukeParticle 1.2s ease-out forwards;
+    box-shadow: 0 0 15px rgba(100, 255, 100, 0.9);
+}
+
+@keyframes nukeRing {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+    }
+    70% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(3);
+        opacity: 0;
+    }
+}
+
+@keyframes nukeParticle {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Shake screen effect per nuke */
+.screen-shake {
+    animation: screenShake 0.5s ease-out;
+}
+
+@keyframes screenShake {
+    0%, 100% { transform: translateX(0); }
+    10% { transform: translateX(-10px) translateY(-5px); }
+    20% { transform: translateX(10px) translateY(5px); }
+    30% { transform: translateX(-8px) translateY(-3px); }
+    40% { transform: translateX(8px) translateY(3px); }
+    50% { transform: translateX(-5px) translateY(-2px); }
+    60% { transform: translateX(5px) translateY(2px); }
+    70% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+    90% { transform: translateX(-1px); }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FishThaBomb</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 💧 RIPPLE EFFECT CONTAINER -->
+    <div class="ripple-container" id="rippleContainer"></div>
+    
+    <!-- 💥 EXPLOSION EFFECT CONTAINER -->
+    <div class="explosion-container" id="explosionContainer"></div>
+
+    <!-- USERID ALREADY CONNECTED WARNING !!! -->
+    <div id="userIdWarning" class="hidden">
+        <h1>FishThaBomb</h1>
+        <p>Attenzione: questo UserID è già collegato da un'altra scheda o dispositivo.</p>
+    </div>
+
+    <!-- 🟦 LOBBY SCREEN -->
+    <div id="lobbyScreen" class="screen">
+        <h1>FishThaBomb</h1>
+        <p>by Pictureboard</p>
+
+        <div class="card">
+            <h2>Lobby</h2>
+            <input id="roomIdInput" type="text" placeholder="ID stanza">
+            <button id="createBtn">Crea Stanza</button>
+            <button id="joinBtn">Entra nella Stanza</button>
+        </div>
+
+        <div class="card">
+            <h3>Stanze attive</h3>
+            <ul id="roomList"></ul>
+        </div>
+
+        <p id="status"></p>
+        <p id="messages">Connesso!</p>
+    </div>
+
+
+    <!-- 🟩 ROOM SCREEN -->
+    <div id="roomScreen" class="screen hidden">
+        <h1>FishThaBomb</h1>
+
+        <h2>Stanza: <span id="currentRoomName"></span></h2>
+        <p id="roomStatus">In attesa di altri giocatori...</p>
+
+        <button id="readyBtn">Ready</button> 
+        <button id="leaveRoomBtn">Abbandona Stanza</button>
+    </div>
+
+
+    <!-- 🟥 GAME SCREEN -->
+    <div id="gameScreen" class="screen hidden">
+        <h1>FishThaBomb</h1>
+         <!-- timer verrà implementato successivamente -->
+        <!-- id="turnTimer">Tempo rimasto: <span id="timeLeft">20</span> secondi</div> -->
+         <!-- "Turno di [tu | avversario]" -->
+         <h2 id="currentTurn">Turno</h2>
+        <!-- vite dell'avversario con 3 emoji di cuori -->
+        <p id="opponentLives">Vite avversario:</p>
+        <!-- punteggio dell'avversario -->
+        <p id="opponentScore">Punteggio avversario:</p>
+        <!-- griglia di gioco 6x6  -->
+        <div id="gameGrid" class="grid-6x6">
+            <!-- Le celle della griglia verranno generate dinamicamente con JavaScript -->
+        </div>
+        <!-- vite con 3 emoji di cuori -->
+        <p id="yourLives">Vite:</p>
+        <!-- tuo punteggio -->
+        <p id="yourScore">Punteggio:</p>
+        <!-- stato della partita (ad esempio "Il tuo turno", "Turno avversario", "Hai perso una vita", ecc.) -->
+        <p id="gameStatus">Stato partita: In attesa...</p>
+        <!-- pulsante per abbandonare la partita -->
+        <button id="leaveGameBtn">Abbandona Partita</button>
+
+        <!-- could be fun to add a chat between players to let them insult each other -->
+        <!-- save that ^^^ for later -->
+
+    </div>
+
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
